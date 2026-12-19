@@ -1,8 +1,7 @@
-
 import streamlit as st
 import numpy as np
 import pandas as pd
-import joblib
+import pickle
 
 # --------------------------------
 # 1. Page Configuration
@@ -33,21 +32,22 @@ st.info(
     "a prediction."
 )
 
-
 # --------------------------------
 # 3. Load Trained Models
 # --------------------------------
 
 @st.cache_resource
 def load_models():
-    random_forest_model = joblib.load("random_forest_model.pkl")
+
+    with open("random_forest_model.pkl", "rb") as file:
+        random_forest_model = pickle.load(file)
+
     return random_forest_model
 
 
 random_forest_model = load_models()
 
 model = random_forest_model
-
 
 # --------------------------------
 # 5. User Input Section
